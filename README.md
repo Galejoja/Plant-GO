@@ -1,4 +1,4 @@
-# Plant-GO: Functional annotation pipeline
+# Plant-GO: Functional GO annotation pipeline
 
 Plant-GO is a pipeline to generate reproducible, consistent functional annotations (Gene Ontology terms) across plant species, especially non-model species.
 
@@ -52,7 +52,6 @@ Plant-GO is a set of Bash scripts plus one R script. It runs on Linux (x86_64) a
 
 | Software | Tested version | Used in step |
 |----------|----------------|--------------|
-| Bash, GNU coreutils (`realpath`, `sort`, `split`), GNU `grep` (with `-P`), `awk`, `sed` | standard Linux | all |
 | [SeqKit](https://bioinf.shenwei.me/seqkit/) | `<VERSION>` | 1, 2, 3 |
 | [BLAST+](https://blast.ncbi.nlm.nih.gov/) | 2.16.0 | 2 |
 | [InterProScan](https://github.com/ebi-pf-team/interproscan) | 5.74-105.0 | 3 |
@@ -207,7 +206,6 @@ To use a different primary species, provide its protein FASTA file and its GAF f
 
 > **Note:** `Rscript_GO_recovering.R` matches the BLAST hits to the primary species GAF file using the first 9 characters of the hit ID (the length of *A. thaliana* locus IDs such as `AT1G01010`; line 22 of the script: `str_extract(V2, ".{9}")`). For another primary species, edit this line so that the extracted ID matches column 2 of its GAF file.
 
-> **Reproducibility tip:** the UniProt `current_release` and GOA files change with every release. Record the download date and the UniProt release in your notes (the release number is in `reldate.txt`, in the same FTP directory as `uniprot_sprot.fasta.gz`). The databases used for the manuscript were downloaded between May and June 2025.
 
 ## Configuration file
 
@@ -313,7 +311,7 @@ Outputs:
 - `goa_uniprot_plants.gaf`: GO annotations of those sequences, without IEA
 - `goa_primary-mod.gaf`: GO annotations of the primary species, without IEA
 
-This step only needs to be repeated when you update the databases. Its outputs can be reused for any number of species.
+**Important Note:** This step only needs to be repeated when you update the databases. Its outputs can be reused for any number of species.
 
 ### Step 2: Sequence similarity search (BLASTP)
 
@@ -432,9 +430,8 @@ The final results are written in the directory where step 4 was launched:
 
 If you use Plant-GO, please cite:
 
-> `<Authors>. <Title>. <Journal>. <Year>. <DOI>`
+> `Alejo-Jacuinde et al. (2026). Retained ancestral genes and regulatory divergence in the evolution of desiccation tolerance in Selaginella. (submitted)`
 
-Please also cite the resources used by the pipeline: UniProt/Swiss-Prot, the Gene Ontology and GOA, BLAST+, InterProScan, and SeqKit.
 
 ## License
 
